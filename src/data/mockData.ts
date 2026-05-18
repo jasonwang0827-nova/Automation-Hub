@@ -1,4 +1,5 @@
 import type { AutomationHubData } from "../types/domain";
+import { gmailReadOnlyActivityTimeline, gmailReadOnlyEmailMessages, gmailReadOnlyMailFetchLogs } from "./gmailReadOnlyMessages";
 import { sensitiveRiskTerms } from "../utils/sensitiveRiskTerms";
 
 export { sensitiveRiskTerms };
@@ -141,7 +142,7 @@ export const mockData: AutomationHubData = {
       updated_at: "2026-05-17T10:32:00-04:00"
     }
   ],
-  mail_fetch_logs: [],
+  mail_fetch_logs: [...gmailReadOnlyMailFetchLogs],
   email_intake_rules: [
     {
       id: "email-rule-wholesale-quote",
@@ -612,6 +613,7 @@ export const mockData: AutomationHubData = {
     }
   ],
   email_messages: [
+    ...gmailReadOnlyEmailMessages,
     {
       id: "email-gmail-high-risk-001",
       mail_account_id: "mail-gmail-sales",
@@ -944,6 +946,7 @@ export const mockData: AutomationHubData = {
   openclaw_detection_audit_records: [],
   openclaw_dry_run_audit_records: [],
   activity_timeline: [
+    ...gmailReadOnlyActivityTimeline,
     {
       id: "activity-001",
       entity_type: "lead",

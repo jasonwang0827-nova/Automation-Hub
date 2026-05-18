@@ -2,6 +2,66 @@
 
 ## 2026-05-17
 
+### Gmail API Read-only Real Test Scaffold
+
+- Added local Gmail read-only OAuth and fetch scripts:
+  - `scripts/gmail-readonly-auth.mjs`
+  - `scripts/gmail-readonly-fetch.mjs`
+- Added npm commands:
+  - `npm run gmail:auth`
+  - `npm run gmail:fetch`
+- Added read-only Gmail data bridge:
+  - `src/data/gmailReadOnlyMessages.ts`
+- Connected Gmail read-only fetched messages into the existing Matched Emails mock/storage data path.
+- Added `secrets/` to `.gitignore` so OAuth credentials and tokens are not committed.
+- Added docs:
+  - `docs/GMAIL_READONLY_REAL_TEST.md`
+  - `docs/SYSTEM_FUNCTION_MANUAL.md`
+  - `docs/OPENCLAW_EXECUTION_SOP.md`
+
+### Gmail Read-only Safety
+
+- OAuth scope is limited to `https://www.googleapis.com/auth/gmail.readonly`.
+- Forbidden scopes are not used:
+  - `gmail.send`
+  - `gmail.modify`
+  - `mail.google.com`
+- Fetch script does not send, modify, delete, mark read/unread, auto-reply, write HubSpot, or trigger OpenClaw customer contact.
+- Gmail token remains local under `secrets/gmail-token.json`.
+
+### MVP Trial Readiness Docs
+
+- Added `docs/MVP_TRIAL_GUIDE.md` with the daily MVP trial workflow:
+  - Dashboard review
+  - read-only mail fetch
+  - Matched Emails to Lead Inbox
+  - `email_analysis` task flow
+  - dry-run analysis
+  - reply draft generation
+  - Email Approval Workspace review
+  - HubSpot Manual Handoff
+  - manual copy to HubSpot
+  - manual copy/export to Gmail or Outlook
+  - local `manually_sent` marking
+  - follow-up task review
+- Added `docs/MVP_SAFETY_CHECKLIST.md` for pre-trial safety confirmation:
+  - email send disabled
+  - HubSpot write disabled
+  - OpenClaw real execution disabled
+  - database persistence disabled
+  - high-risk approval required
+  - Activity Timeline enabled
+- Updated `docs/ROADMAP.md` to mark Phase 0-29 complete and MVP Trial Started.
+- Added future backlog items for database persistence, real Gmail read-only, optional approved send API, optional HubSpot API, deployment, and permissions.
+
+### MVP Trial Safety
+
+- Documentation-only update.
+- No feature code changed.
+- No UI changed.
+- No API integration added.
+- Safety rules remain unchanged.
+
 ### Phase 29 Manual Email Approval Send / Export
 
 - Added manual email send domain types:

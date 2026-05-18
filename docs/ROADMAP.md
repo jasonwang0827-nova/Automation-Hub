@@ -1,5 +1,34 @@
 # Roadmap
 
+## MVP Trial Status
+
+Status: MVP Trial Started after Phase 29.
+
+Phase 0-29 are complete as a mock / read-only / dry-run / manual-handoff MVP.
+
+Trial documentation:
+- `docs/MVP_TRIAL_GUIDE.md`
+- `docs/MVP_SAFETY_CHECKLIST.md`
+- `docs/GMAIL_READONLY_REAL_TEST.md`
+- `docs/SYSTEM_FUNCTION_MANUAL.md`
+- `docs/OPENCLAW_EXECUTION_SOP.md`
+
+Current MVP boundaries:
+- No real email sending.
+- No Gmail Send API.
+- No Outlook Send API.
+- No HubSpot API or token.
+- No real OpenClaw execution.
+- No real database persistence.
+- High-risk approval remains mandatory.
+- Activity Timeline remains the audit trail.
+
+Gmail read-only real test:
+- OAuth uses `https://www.googleapis.com/auth/gmail.readonly` only.
+- Credentials and token stay under `secrets/`.
+- Fetch script reads the latest 10 Gmail messages and writes them into the existing Matched Emails data path.
+- No send, modify, delete, mark read/unread, auto-reply, HubSpot write, or OpenClaw customer contact is allowed.
+
 ## Documentation Phase
 
 Status: current.
@@ -942,6 +971,19 @@ Restrictions:
 - No real database persistence was added.
 - `manually_sent` is a local user-confirmed status only.
 - Timeline metadata keeps `real_email_sent=false`.
+
+## Future Backlog
+
+The MVP trial should inform prioritization for:
+
+- Real database persistence.
+- Productionized real Gmail read-only integration.
+- Optional Gmail Send API after explicit manual approval policy.
+- Optional HubSpot API integration.
+- Deployment.
+- Permissions and user roles.
+- Production-grade audit retention.
+- Account-level approval policies.
 
 ## Phase 30: Selective Automation
 

@@ -597,3 +597,31 @@ Every manual send action must write Activity Timeline metadata with:
 - `manually_sent_at` when available
 - `follow_up_task_id` when available
 - `real_email_sent=false`
+
+## Gmail Read-only Real Test Safety
+
+The Gmail real test is read-only only.
+
+Allowed scope:
+- `https://www.googleapis.com/auth/gmail.readonly`
+
+Forbidden scopes:
+- `https://www.googleapis.com/auth/gmail.send`
+- `https://www.googleapis.com/auth/gmail.modify`
+- `https://mail.google.com/`
+
+The Gmail read-only fetch script may:
+- complete OAuth for read-only access
+- read the latest 10 Gmail messages
+- write local fetched message data into the existing Matched Emails data path
+- write local fetch log and Activity Timeline data
+
+The Gmail read-only fetch script must not:
+- send email
+- modify email
+- delete email
+- mark read or unread
+- auto-reply
+- write HubSpot
+- trigger OpenClaw customer contact
+- commit credentials or tokens
